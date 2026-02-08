@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Proposal Day ❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8cdda, #f1a7c5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    padding: 20px;
+}
+
+/* Click to open screen */
+.cover {
+    background: rgba(255,255,255,0.96);
+    padding: 50px 40px;
+    border-radius: 22px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.cover:hover {
+    transform: scale(1.03);
+}
+
+.cover h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #c2185b;
+}
+
+.cover p {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Letter */
+.card {
+    display: none;
+    background: rgba(255,255,255,0.97);
+    padding: 35px 30px;
+    border-radius: 22px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: open 0.8s ease forwards;
+}
+
+@keyframes open {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px;
+    color: #c2185b;
+    margin-bottom: 20px;
+}
+
+#text {
+    font-size: 17px;
+    color: #444;
+    line-height: 1.9;
+    min-height: 260px;
+    white-space: pre-line;
+}
+
+.question {
+    font-size: 19px;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #222;
+    display: none;
+}
+
+.btn {
+    margin-top: 25px;
+    padding: 14px 36px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #e91e63;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: none;
+}
+
+.btn:hover {
+    background: #c2185b;
+}
+
+.response {
+    margin-top: 25px;
+    font-size: 20px;
+    color: #c2185b;
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Click to open -->
+<div class="cover" onclick="openLetter()">
+    <h1>💌 A Letter for You</h1>
+    <p>tap to open ✨</p>
+</div>
+
+<!-- Letter -->
+<div class="card" id="letter">
+    <div class="title">Happy Proposal Day 💖</div>
+    <div id="text"></div>
+
+    <div class="question" id="question">
+        will you hold my hand 🤝 and walk with me 💫<br>
+        not just today, but always? ♾️❤️
+    </div>
+
+    <button class="btn" id="yesBtn" onclick="yesClicked()">Yes 💍</button>
+
+    <div class="response" id="response">
+        You just made me the happiest person alive 🥺❤️<br>
+        Forever starts now 💞✨
+        <br><br>
+        — Tushar to his sweeet alurrr bosta 💗
+    </div>
+</div>
+
+<script>
+const message = `
+Yoi Titly.. 👺 ummm so i got smthin to tell.. 
+yk u are the only girl that made me feel special 🌸 soo much that if someone else give me any compliment i dont really care much.
+and u are the only girl that made me adore someone 💖 i never liked adoreing or giving compliments to someone..
+and yk also what?
+i want to be the person whom u can adore 🫶 ( kinda selfish but only me tho )
+and be the person to adore u.. (i wanna adore only u my baby seal)
+Forever... ♾️❤️
+
+ik theres many things u dont like about me.. manyyy thingsssss
+well i dont like those either 😔 fr fr*
+and i am trying to fix those for u... 
+
+AND ONLY FOR YOU BABY..... 💘🔥
+
+enough running around now 🏃‍♂️💭
+i just want to be stable somewhere.. 
+and that somewhere is with u.... 🏡💞
+
+Are you down to be stable with me.. 🥹 🥺
+In a peaceful yet chaotic relation.... 🌙✨ 
+Once again happy propose day.... 💍💕
+this is a slight proposal 
+frm ur Tushar 👽
+ to his..........
+  sweeet alurrr bosta... 😘🥰
+`;
+
+let i = 0;
+const speed = 35;
+const textDiv = document.getElementById("text");
+
+function openLetter() {
+    document.querySelector(".cover").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+    typeWriter();
+}
+
+function typeWriter() {
+    if (i < message.length) {
+        textDiv.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    } else {
+        document.getElementById("question").style.display = "block";
+        document.getElementById("yesBtn").style.display = "inline-block";
+    }
+}
+
+function yesClicked() {
+    document.getElementById("response").style.display = "block";
+    document.getElementById("yesBtn").style.display = "none";
+}
+</script>
+
+</body>
+</html>
